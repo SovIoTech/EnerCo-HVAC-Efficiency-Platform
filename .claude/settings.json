@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(aws cognito-idp list-users --user-pool-id us-east-1_vW9xVGEZK)",
+      "Bash(aws sts:*)"
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "enerco-iot-saas",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@aws-amplify/ui-react": "^6.13.2",
+    "@aws-crypto/sha256-js": "^5.2.0",
+    "@aws-sdk/credential-provider-node": "^3.972.3",
+    "@aws-sdk/protocol-http": "^3.370.0",
+    "@aws-sdk/signature-v4": "^3.370.0",
+    "aws-amplify": "^6.0.0",
+    "clsx": "^2.1.0",
+    "lucide-react": "^0.263.1",
+    "mqtt": "^5.15.1",
+    "next": "14.1.0",
+    "psychrolib": "^1.1.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "recharts": "^2.10.3",
+    "tailwind-merge": "^2.2.0"
+  },
+  "devDependencies": {
+    "@aws-amplify/backend": "^1.0.0",
+    "@aws-amplify/backend-cli": "^1.0.0",
+    "@aws-sdk/client-cloudwatch-logs": "^3.1004.0",
+    "@aws-sdk/client-dynamodb": "^3.1004.0",
+    "@aws-sdk/client-iot": "^3.1004.0",
+    "@types/node": "^20.0.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "autoprefixer": "^10.0.1",
+    "postcss": "^8.0.0",
+    "tailwindcss": "^3.3.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.0.0"
+  },
+  "overrides": {
+    "@aws-sdk/types": "^3.734.0",
+    "@aws-sdk/client-cognito-identity-provider": "^3.734.0"
+  }
+}

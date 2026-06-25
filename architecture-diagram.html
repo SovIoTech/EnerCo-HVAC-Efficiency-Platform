@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HVAC IoT Platform — Architecture</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --panel: #fff7f2;
+    --line: #ff6a3d;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #e63946;
+  }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .page { width: 1024px; height: 768px; padding: 40px 56px; box-sizing: border-box; display: flex; flex-direction: column; }
+  .eyebrow { font-size: 11px; letter-spacing: 0.18em; color: var(--accent); text-transform: uppercase; }
+  h1 { font-size: 28px; margin: 6px 0 4px; font-weight: 600; }
+  .sub { font-size: 14px; color: var(--muted); margin-bottom: 22px; }
+  svg { display: block; width: 100%; height: 100%; }
+  text { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--text); }
+  .label { font-size: 13px; font-weight: 600; }
+  .sub-label { font-size: 11px; fill: var(--muted); }
+  .accent { fill: var(--accent); }
+  .node { fill: var(--panel); stroke: var(--line); stroke-width: 1.8; }
+  .pipe { stroke: var(--line); stroke-width: 1.6; fill: none; opacity: 0.55; }
+  .flow { stroke: var(--accent); stroke-width: 2; fill: none; marker-end: url(#arrow); }
+  .pill { fill: #fff0ec; stroke: var(--accent); stroke-width: 1.5; }
+  .footer { font-size: 11px; color: var(--muted); margin-top: 14px; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="eyebrow">Case Study · Industrial IoT · 2026</div>
+  <h1>Real-Time HVAC Efficiency Monitoring</h1>
+  <div class="sub">Device-polymorphic ingestion · ASHRAE-grade EER in serverless · sub-second multi-tenant dashboard.</div>
+
+  <svg viewBox="0 0 1024 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Architecture diagram">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#e63946"/>
+      </marker>
+    </defs>
+
+    <g transform="translate(20, 30)">
+      <text class="sub-label" x="0" y="-8">FIELD DEVICES</text>
+      <g>
+        <rect class="node" x="0" y="0" width="180" height="60" rx="10"/>
+        <text class="label" x="16" y="26">Modbus Power Meters</text>
+        <text class="sub-label" x="16" y="46">6-fragment cycles, 30s</text>
+      </g>
+      <g transform="translate(0, 90)">
+        <rect class="node" x="0" y="0" width="180" height="60" rx="10"/>
+        <text class="label" x="16" y="26">LoRaWAN Env Sensors</text>
+        <text class="sub-label" x="16" y="46">Temp · Humidity</text>
+      </g>
+      <g transform="translate(0, 180)">
+        <rect class="node" x="0" y="0" width="180" height="60" rx="10"/>
+        <text class="label" x="16" y="26">Water Flow Meters</text>
+        <text class="sub-label" x="16" y="46">GPM · Supply/Return T</text>
+      </g>
+    </g>
+
+    <path class="pipe" d="M200,60 C240,60 260,150 290,150"/>
+    <path class="pipe" d="M200,150 L290,150"/>
+    <path class="pipe" d="M200,240 C240,240 260,150 290,150"/>
+
+    <g transform="translate(290, 120)">
+      <rect class="node" x="0" y="0" width="120" height="60" rx="10"/>
+      <text class="label" x="38" y="26">MQTT</text>
+      <text class="sub-label" x="14" y="46">single shared topic</text>
+    </g>
+
+    <path class="flow" d="M410,150 L470,150"/>
+
+    <g transform="translate(470, 120)">
+      <rect class="node" x="0" y="0" width="150" height="60" rx="10"/>
+      <text class="label" x="22" y="26">AWS IoT Core</text>
+      <text class="sub-label" x="22" y="46">IoT Rule to Lambda</text>
+    </g>
+
+    <path class="flow" d="M620,150 L680,150"/>
+
+    <g transform="translate(680, 80)">
+      <rect class="node" x="0" y="0" width="240" height="140" rx="12" stroke="#e63946"/>
+      <text class="label accent" x="16" y="26">Lambda Handler</text>
+      <text class="sub-label" x="16" y="48">• Field-signature device detect</text>
+      <text class="sub-label" x="16" y="68">• Fragment reassembly</text>
+      <text class="sub-label" x="16" y="88">• Vendor field normalization</text>
+      <text class="sub-label" x="16" y="108">• ASHRAE EER engine</text>
+      <text class="sub-label" x="16" y="128">  (water side + air side, auto)</text>
+    </g>
+
+    <path class="flow" d="M800,220 L800,290"/>
+
+    <g transform="translate(680, 290)">
+      <rect class="node" x="0" y="0" width="240" height="70" rx="10"/>
+      <text class="label" x="16" y="26">DynamoDB</text>
+      <text class="sub-label" x="16" y="46">tenant-partitioned · 90-day TTL</text>
+    </g>
+
+    <path class="pipe" stroke-dasharray="4 4" d="M920,325 L990,325"/>
+    <g transform="translate(940, 290)">
+      <rect class="node" x="0" y="0" width="64" height="70" rx="10"/>
+      <text class="label" x="14" y="26">S3</text>
+      <text class="sub-label" x="6" y="46">archive</text>
+    </g>
+
+    <path class="flow" d="M800,360 L800,410"/>
+
+    <g transform="translate(660, 410)">
+      <rect class="node" x="0" y="0" width="280" height="60" rx="10"/>
+      <text class="label" x="16" y="26">AWS AppSync</text>
+      <text class="sub-label" x="16" y="46">GraphQL · WebSocket subscriptions</text>
+    </g>
+
+    <path class="flow" d="M660,440 C500,440 380,440 320,440"/>
+
+    <g transform="translate(80, 400)">
+      <rect class="node" x="0" y="0" width="240" height="80" rx="10" stroke="#e63946"/>
+      <text class="label accent" x="16" y="26">Next.js Dashboard</text>
+      <text class="sub-label" x="16" y="46">live tiles · EER trend · alerts</text>
+      <text class="sub-label" x="16" y="64">multi-tenant from day one</text>
+    </g>
+
+    <g transform="translate(380, 510)">
+      <rect class="pill" x="0" y="0" width="280" height="32" rx="16"/>
+      <text class="label accent" x="20" y="20">Sensor to Dashboard</text>
+      <text class="label" x="190" y="20">&lt; 1 second</text>
+    </g>
+  </svg>
+
+  <div class="footer">
+    <div>Soviotech · SovIoTech · soviotechsolutions@gmail.com</div>
+    <div>Client withheld under NDA</div>
+  </div>
+</div>
+</body>
+</html>

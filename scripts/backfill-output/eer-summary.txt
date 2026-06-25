@@ -1,0 +1,35 @@
+EER Backfill Preview Summary
+Generated: 2026-04-21T19:25:00.184361+00:00
+BMS range: 2026-03-17 04:00:00+00:00 to 2026-04-16 17:28:00+00:00
+
+Valid EER records: 3246
+  Chiller 1: 3246
+  Chiller 2: 0
+
+Skipped (expected, not errors):
+  no_power: 24979
+  no_flow: 0
+  chiller_off: 59405
+  zero_flow: 0
+  zero_delta_t: 0
+  zero_power: 0
+  low_capacity: 1
+  low_flow: 0
+  eer_too_low: 12
+  eer_too_high: 15
+
+Chiller 1 EER (n=3246):
+  min:    4.01
+  median: 11.41
+  mean:   12.56
+  max:    24.99
+  p5:     6.49
+  p95:    20.96
+
+Chiller 2 EER: no valid records
+
+Sanity checks (expected ranges for Carrier 30RB at current OAT):
+  EER typically 5-14 (higher when cooler OAT, lower on hot days)
+  Tons per chiller should be <= 160 (nameplate)
+  kW/ton typically 0.9-2.0
+  Chiller 1 rows exceeding 160 tons: 0
